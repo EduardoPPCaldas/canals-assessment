@@ -8,6 +8,7 @@ import { WarehousesController } from './warehouses/warehouses.controller';
 import { WarehousesService } from './warehouses/warehouses.service';
 import { GeocodingService } from './geocoding/geocoding.service';
 import { PrismaService } from './prisma.service';
+import { PaymentsService } from './payments/payments.service';
 
 @Module({
   imports: [ConfigModule.forRoot()],
@@ -18,6 +19,7 @@ import { PrismaService } from './prisma.service';
     WarehousesService,
     GeocodingService,
     PrismaService,
+    PaymentsService,
   ],
 })
 export class AppModule {}

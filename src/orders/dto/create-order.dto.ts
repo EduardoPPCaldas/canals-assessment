@@ -18,6 +18,17 @@ export class ItemDto {
   readonly quantity: number;
 }
 
+export class PaymentDto {
+  @ApiProperty()
+  readonly cardNumber: string;
+
+  @ApiProperty()
+  readonly amount: number;
+
+  @ApiProperty()
+  readonly description: string;
+}
+
 export class CreateOrderDto {
   @ApiProperty({ type: 'string', format: 'uuid', description: 'Customer UUID' })
   @IsUUID()
@@ -30,4 +41,7 @@ export class CreateOrderDto {
   @ApiProperty({ type: [ItemDto] })
   @ArrayMinSize(1)
   readonly items: ItemDto[];
+
+  @ApiProperty({ type: [PaymentDto] })
+  readonly payment: PaymentDto;
 }

@@ -2,12 +2,14 @@ import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { GeocodingService } from 'src/geocoding/geocoding.service';
 import { PrismaService } from 'src/prisma.service';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { PaymentsService } from 'src/payments/payments.service';
 
 @Injectable()
 export class OrdersService {
   constructor(
     private geocoding: GeocodingService,
     private prisma: PrismaService,
+    private payment: PaymentsService,
   ) {}
 
   async create(dto: CreateOrderDto) {
@@ -23,6 +25,13 @@ export class OrdersService {
       throw new HttpException(
         'No warehouse found with sufficient stock',
         HttpStatus.NOT_FOUND,
+      );
+    }
+
+    if (!this.payment.pay(dto.payment)) {
+      throw new HttpException(
+        'Payment was not successful',
+        HttpStatus.PAYMENT_REQUIRED,
       );
     }
 

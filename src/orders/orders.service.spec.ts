@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { OrdersService } from './orders.service';
 import { GeocodingService } from '../geocoding/geocoding.service';
 import { PrismaService } from '../prisma.service';
+import { PaymentsService } from '../payments/payments.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { HttpException } from '@nestjs/common';
 import { GeocodeResult } from '../geocoding/geocoding.service';
@@ -28,6 +29,11 @@ describe('OrdersService', () => {
         quantity: 5,
       },
     ],
+    payment: {
+      cardNumber: '4111111111111111',
+      amount: 100,
+      description: 'Test payment',
+    },
   };
 
   const mockWarehouse = {
@@ -69,12 +75,17 @@ describe('OrdersService', () => {
     },
   });
 
+  const createMockPaymentsService = () => ({
+    pay: jest.fn().mockReturnValue(true),
+  });
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         OrdersService,
         { provide: GeocodingService, useValue: createMockGeocodingService() },
         { provide: PrismaService, useValue: createMockPrismaService() },
+        { provide: PaymentsService, useValue: createMockPaymentsService() },
       ],
     }).compile();
 
