@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Warehouse {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  latitude  Float
+  longitude Float
+  items     WarehouseItem[]
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model WarehouseItem {
+  id         String   @id @default(uuid())
+  warehouse  Warehouse @relation(fields: [warehouseId], references: [id])
+  warehouseId String
+  productId  String
+  quantity   Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([warehouseId, productId])
+}
+
+model Order {
+  id         String      @id @default(uuid())
+  customerId String
+  warehouse  Warehouse   @relation(fields: [warehouseId], references: [id])
+  warehouseId String
+  status     String      @default("pending")
+  items      OrderItem[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String
+  productId String
+  quantity  Int
+  createdAt DateTime @default(now())
+}
